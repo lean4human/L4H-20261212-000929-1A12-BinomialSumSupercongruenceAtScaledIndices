@@ -24,6 +24,30 @@
           "value": "猜想给出了固定截断二项式和沿任意符合条件的起始下标逐次乘以素数时，相邻两项差的统一素数幂整除界。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence includes index zero and both endpoints of the sum. The hypotheses allow prime five, starting index two and lift one. The lower exponent is zero at lift one.",
+        "correspondence": {
+          "conclusion": "The prime raised to three times the lift number divides the difference between the higher and preceding scaled sequence values.",
+          "correspondence": "The Lean definition uses an inclusive finite sum and generalized integer binomial coefficients. Its bounded quantifiers and integer divisibility express the positive source claim.",
+          "definitions": "The formula section defines the fixed sequence. The upper arguments of the two generalized binomial factors are negative the sequence index and negative three times that index.",
+          "hypotheses": "The prime is at least five, the starting index is at least two and the lift number is positive. Multiples of the prime are included among the starting indices.",
+          "reviewer": "site-review-21oClU2Xfu2hGrEF97cKg6hN3S4K_N7S0CAuPF0m8tI",
+          "scope": "This review covers the full second conjecture of the entry. The first conjecture asks about pure prime powers with a different modulus, and the third quantifies over a family of product sums.",
+          "source_statement": "The second conjecture in revision forty-four of OEIS entry A397436 asks for a congruence between consecutive prime-power lifts of every eligible starting index."
+        },
+        "dependencies": "The target imports Mathlib for the integer generalized binomial operation, finite sums, natural primality and integer divisibility. The sequence is defined inside the proposition.",
+        "domains": "Lean binds the prime, starting index and lift as natural numbers. The bounds give the same domains as the source, and the sequence values and divisibility are over the integers.",
+        "evidence": {
+          "audit_sha256": "83522fa80f7e7e63017469f5d0ced6cf094991009a378bf7c4c13296c8dd3b9a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b9214604602ba12fcadaae7afe38525db45b7975afcf20052f80bf848fc38ee"
+        },
+        "nonvacuity": "Prime five, starting index two and lift one satisfy every antecedent. Starting index five is also eligible for that prime and lift.",
+        "preparer": "site-publication-a115eae6b7d049bb98164fdd77038874cf382b69",
+        "reviewer": "site-review-21oClU2Xfu2hGrEF97cKg6hN3S4K_N7S0CAuPF0m8tI",
+        "source_sha256": "92339d8789bda206b62c991e56ef0f6bc2e167008cabbd63b641458c203e8a5f",
+        "target_digest": "4b010cebda4f94ba36d6dc86e45a0e1aa85a00e79ca6a7e401b4a8aa50983e3c"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "a115eae6b7d049bb98164fdd77038874cf382b69",
         "sha256": "92339d8789bda206b62c991e56ef0f6bc2e167008cabbd63b641458c203e8a5f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4b010cebda4f94ba36d6dc86e45a0e1aa85a00e79ca6a7e401b4a8aa50983e3c"
     }
   }
