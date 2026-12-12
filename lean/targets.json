@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-000929-1A12-BinomialSumSupercongruenceAtScaledIndices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $m$, define\n\n$$\na(m)=\\sum_{k=0}^{m}\\binom{-m}{k}\\binom{-3m}{k}.\n$$\n\nThe conjecture asserts that for every prime $p\\ge 5$ and all integers $n\\ge 2$ and $r\\ge 1$,\n\n$$\na(np^r)\\equiv a(np^{r-1})\\pmod{p^{3r}}.\n$$",
+          "title": "OEIS A397436 conjecture two on supercongruences for scaled indices",
+          "value": "The conjecture gives a uniform prime power divisibility bound for the difference of two values of a fixed truncated binomial sum at successive lifts of any eligible starting index."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $m$，定义\n\n$$\na(m)=\\sum_{k=0}^{m}\\binom{-m}{k}\\binom{-3m}{k}.\n$$\n\n猜想断言，对每个素数 $p\\ge 5$ 以及所有整数 $n\\ge 2$ 和 $r\\ge 1$，均有\n\n$$\na(np^r)\\equiv a(np^{r-1})\\pmod{p^{3r}}.\n$$",
+          "title": "OEIS A397436 第二条猜想中的下标缩放超同余",
+          "value": "猜想给出了固定截断二项式和沿任意符合条件的起始下标逐次乘以素数时，相邻两项差的统一素数幂整除界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS entry A397436, revision 44, conjecture two in the comments and the sequence definition in the formula section.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala is credited as the author of the OEIS entry. The comments list the conjecture under item two.",
+        "revision": "a115eae6b7d049bb98164fdd77038874cf382b69",
+        "sha256": "92339d8789bda206b62c991e56ef0f6bc2e167008cabbd63b641458c203e8a5f"
+      },
+      "state": "preparing",
+      "target_digest": "4b010cebda4f94ba36d6dc86e45a0e1aa85a00e79ca6a7e401b4a8aa50983e3c"
+    }
+  }
 }
