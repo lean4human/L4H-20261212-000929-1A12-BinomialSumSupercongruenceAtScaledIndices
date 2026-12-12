@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At sequence index zero the range consists of zero alone, and each coefficient at lower index zero is one.",
+      "clause": "sequence",
+      "conclusion": "Both sides evaluate the same sequence, with the argument of each evaluation serving as its inclusive summation bound.",
+      "definitions": "The finite range includes zero and the sequence index. Its summand multiplies two generalized coefficients with upper arguments negative m and negative three times m.",
+      "dependencies": "Mathlib supplies the generalized integer binomial operation, range and finite sum. The target defines the sequence locally.",
+      "hypotheses": "The sequence is defined independently of primality and the bounds on the starting index and lift number.",
+      "nonvacuity": "Prime five, starting index two and lift one meet the hypotheses and give the sequence arguments ten and two.",
+      "quantifiers": "The manuscript defines the sequence for every nonnegative integer index. The Lean function takes any natural number and returns an integer.",
+      "scope_and_credit": "The formula section of the OEIS entry credited to Peter Bala supplies the fixed sequence used in conjecture two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower index zero uses the empty product and zero factorial. For a positive lower index the last numerator factor is the upper argument minus the lower index plus one.",
+      "clause": "generalized-binomial",
+      "conclusion": "The convention preserves the signed upper arguments in both factors of every summand, as required by the sequence formula.",
+      "definitions": "At zero the coefficient is one. At a positive lower index the falling product divided by the factorial is the generalized binomial coefficient represented by Ring.choose over the integers.",
+      "dependencies": "The frozen definition uses Mathlib Ring.choose instantiated on the integers, and multiplies its two integer values before summing.",
+      "hypotheses": "Both upper arguments are formed in the integers. The summation supplies a natural lower index to each generalized coefficient.",
+      "nonvacuity": "At sequence index two and lower index one, the two upper arguments are negative two and negative six. Both lie in the stated integer domain.",
+      "quantifiers": "The manuscript allows an arbitrary integer upper argument and a nonnegative integer lower argument. Lean uses the natural lower index supplied by the range.",
+      "scope_and_credit": "The OEIS formula uses signed binomial coefficients. The frozen manuscript spells out the convention for those coefficients in the entry credited to Peter Bala.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All bounds are inclusive. At lift one the lower exponent is zero, so natural subtraction agrees with the exponent in the source.",
+      "clause": "quantified-hypotheses",
+      "conclusion": "The concluding integer divisibility is required for every tuple satisfying these antecedents.",
+      "definitions": "Natural primality is the Lean predicate for the prime parameter. The two lower bounds on the integer starting index and lift give the same domains as the bounded natural variables.",
+      "dependencies": "Mathlib supplies the natural primality predicate and the usual order on natural numbers for the explicit lower bounds.",
+      "hypotheses": "The antecedents require primality, a prime of at least five, a starting index of at least two and a lift number of at least one.",
+      "nonvacuity": "Prime five, starting index two and lift one simultaneously attain all three stated lower bounds and satisfy primality.",
+      "quantifiers": "The prime, starting index and lift number are universally quantified. The starting index and lift number vary independently.",
+      "scope_and_credit": "The four antecedents are present in the second conjecture in the OEIS entry credited to Peter Bala.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting index can attain its lower bound of two, and the prime itself is also an eligible choice of starting index.",
+      "clause": "starting-index",
+      "conclusion": "The divisibility statement applies to starting indices divisible by the prime as well as other admissible indices.",
+      "definitions": "The starting index multiplies each of the two prime powers. Lean uses the same natural starting index in both arguments.",
+      "dependencies": "Natural multiplication and exponentiation form the two inputs to the locally defined sequence.",
+      "hypotheses": "The sole bound on the starting index is that it is at least two. The complete Lean implication therefore includes multiples of the prime.",
+      "nonvacuity": "Prime five, starting index five and lift one are an admissible tuple with starting index divisible by the prime.",
+      "quantifiers": "For each eligible prime and each positive lift number, the starting index ranges over all integers of at least two.",
+      "scope_and_credit": "The statement allowing multiples follows from the unrestricted range of starting indices in conjecture two of the entry credited to Peter Bala.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lift one the inputs are the starting index times the prime and the starting index itself, and the modulus is the cube of the prime.",
+      "clause": "supercongruence",
+      "conclusion": "The prime raised to three times the lift number divides the value at the higher scaled index minus the value at the preceding scaled index.",
+      "definitions": "Integer congruence is expressed as divisibility of the difference of the integer sequence values by the prime power in the integers.",
+      "dependencies": "The conclusion uses integer powers and integer divisibility. Both evaluations depend on the single local sequence definition.",
+      "hypotheses": "The primality and three lower bounds apply to the conclusion. A positive lift ensures that the natural difference in the smaller exponent is exact.",
+      "nonvacuity": "At prime five, starting index two and lift one the conclusion asks for the difference between the values at ten and two to be divisible by one hundred twenty-five.",
+      "quantifiers": "The assertion holds for every admissible prime, starting index and lift number, using the same starting index for both evaluations.",
+      "scope_and_credit": "The affirmative claim is comment conjecture two of the OEIS entry. The fixed Trureturing refutation covers comment conjecture three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b9214604602ba12fcadaae7afe38525db45b7975afcf20052f80bf848fc38ee",
+  "repository": "lean4human/L4H-20261212-000929-1A12-BinomialSumSupercongruenceAtScaledIndices",
+  "reviewer_operation": "site-review-21oClU2Xfu2hGrEF97cKg6hN3S4K_N7S0CAuPF0m8tI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The formula section of OEIS A397436 defines the signed two-factor sum and comment item two states a universal congruence. The clauses cover both endpoints and the binomial convention, all four antecedents, starting indices divisible by the prime, both scaled arguments and the full prime-power modulus. The other numbered conjectures have separate statements and domains.",
+  "source_digest": "92339d8789bda206b62c991e56ef0f6bc2e167008cabbd63b641458c203e8a5f",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $m$, define\n\n$$\na(m)=\\sum_{k=0}^{m}\\binom{-m}{k}\\binom{-3m}{k}.\n$$",
+      "id": "sequence",
+      "lean_fragment": "  let a : ℕ → ℤ := fun m =>\n    Finset.sum (Finset.range (m + 1)) (fun k =>\n      Ring.choose (-(m : ℤ)) k * Ring.choose (-(3 * (m : ℤ))) k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The binomial coefficients use the generalized definition for an integer upper argument $x$ and a nonnegative integer lower argument $k$.\n\n$$\n\\binom{x}{0}=1,\\qquad\n\\binom{x}{k}=\\frac{x(x-1)\\cdots(x-k+1)}{k!}\\quad(k\\ge 1).\n$$",
+      "id": "generalized-binomial",
+      "lean_fragment": "      Ring.choose (-(m : ℤ)) k * Ring.choose (-(3 * (m : ℤ))) k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every prime $p\\ge 5$ and all integers $n\\ge 2$ and $r\\ge 1$,",
+      "id": "quantified-hypotheses",
+      "lean_fragment": "  ∀ (p n r : ℕ), Nat.Prime p → 5 ≤ p → 2 ≤ n → 1 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The starting index $n$ may be divisible by $p$.",
+      "id": "starting-index",
+      "lean_fragment": "  ∀ (p n r : ℕ), Nat.Prime p → 5 ≤ p → 2 ≤ n → 1 ≤ r →\n    (p : ℤ) ^ (3 * r) ∣ (a (n * p ^ r) - a (n * p ^ (r - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(np^r)\\equiv a(np^{r-1})\\pmod{p^{3r}}.\n$$",
+      "id": "supercongruence",
+      "lean_fragment": "    (p : ℤ) ^ (3 * r) ∣ (a (n * p ^ r) - a (n * p ^ (r - 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a115eae6b7d049bb98164fdd77038874cf382b69",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the inclusive sum of two generalized binomial factors and quantifies over every eligible starting index, including multiples of the prime. The exponent in the proposed modulus is three times the lift number.",
+      "credit": "The second conjecture appears in the comments of the forty-fourth revision of the OEIS entry credited to Peter Bala. The item appears without a separate byline.",
+      "motivation": "The conjecture asks how strongly consecutive lifts of a starting index along powers of a prime constrain the difference between values of a fixed truncated binomial sum.",
+      "statement": "For each nonnegative integer $m$, define\n\n$$\na(m)=\\sum_{k=0}^{m}\\binom{-m}{k}\\binom{-3m}{k}.\n$$\n\nThe conjecture asserts that for every prime $p\\ge 5$ and all integers $n\\ge 2$ and $r\\ge 1$,\n\n$$\na(np^r)\\equiv a(np^{r-1})\\pmod{p^{3r}}.\n$$",
+      "title": "OEIS A397436 conjecture two on supercongruences for scaled indices"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留对所有合格起始下标和提升次数的量化，起始下标允许是素数的倍数。数列通过对两个广义二项式系数的乘积求和定义，求和包含两端，模数指数为提升次数的三倍。",
+      "credit": "原始提问见整数数列在线百科全书 A397436 第四十四版评论栏的第二条猜想。条目署名为 Peter Bala，该猜想条目未另列署名。",
+      "motivation": "这条猜想考察沿同一素数逐次提升起始下标时，固定截断二项式和的相邻取值之差具有什么样的素数幂整除性。",
+      "statement": "对每个非负整数 $m$，定义\n\n$$\na(m)=\\sum_{k=0}^{m}\\binom{-m}{k}\\binom{-3m}{k}.\n$$\n\n猜想断言，对每个素数 $p\\ge 5$ 以及所有整数 $n\\ge 2$ 和 $r\\ge 1$，均有\n\n$$\na(np^r)\\equiv a(np^{r-1})\\pmod{p^{3r}}.\n$$",
+      "title": "OEIS A397436 第二条猜想中的下标缩放超同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-000929-1A12-BinomialSumSupercongruenceAtScaledIndices",
+  "review_scope": {
+    "boundary_cases": "The sequence includes index zero and both endpoints of the sum. The hypotheses allow prime five, starting index two and lift one. The lower exponent is zero at lift one.",
+    "correspondence": {
+      "conclusion": "The prime raised to three times the lift number divides the difference between the higher and preceding scaled sequence values.",
+      "correspondence": "The Lean definition uses an inclusive finite sum and generalized integer binomial coefficients. Its bounded quantifiers and integer divisibility express the positive source claim.",
+      "definitions": "The formula section defines the fixed sequence. The upper arguments of the two generalized binomial factors are negative the sequence index and negative three times that index.",
+      "hypotheses": "The prime is at least five, the starting index is at least two and the lift number is positive. Multiples of the prime are included among the starting indices.",
+      "reviewer": "site-review-21oClU2Xfu2hGrEF97cKg6hN3S4K_N7S0CAuPF0m8tI",
+      "scope": "This review covers the full second conjecture of the entry. The first conjecture asks about pure prime powers with a different modulus, and the third quantifies over a family of product sums.",
+      "source_statement": "The second conjecture in revision forty-four of OEIS entry A397436 asks for a congruence between consecutive prime-power lifts of every eligible starting index."
+    },
+    "dependencies": "The target imports Mathlib for the integer generalized binomial operation, finite sums, natural primality and integer divisibility. The sequence is defined inside the proposition.",
+    "domains": "Lean binds the prime, starting index and lift as natural numbers. The bounds give the same domains as the source, and the sequence values and divisibility are over the integers.",
+    "nonvacuity": "Prime five, starting index two and lift one satisfy every antecedent. Starting index five is also eligible for that prime and lift.",
+    "preparer": "site-publication-a115eae6b7d049bb98164fdd77038874cf382b69",
+    "reviewer": "site-review-21oClU2Xfu2hGrEF97cKg6hN3S4K_N7S0CAuPF0m8tI",
+    "source_sha256": "92339d8789bda206b62c991e56ef0f6bc2e167008cabbd63b641458c203e8a5f",
+    "target_digest": "4b010cebda4f94ba36d6dc86e45a0e1aa85a00e79ca6a7e401b4a8aa50983e3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS entry A397436, revision 44, conjecture two in the comments and the sequence definition in the formula section.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala is credited as the author of the OEIS entry. The comments list the conjecture under item two.",
+    "revision": "a115eae6b7d049bb98164fdd77038874cf382b69",
+    "sha256": "92339d8789bda206b62c991e56ef0f6bc2e167008cabbd63b641458c203e8a5f"
+  },
+  "source_digest": "92339d8789bda206b62c991e56ef0f6bc2e167008cabbd63b641458c203e8a5f",
+  "sources": {
+    "README.md": {
+      "sha256": "92339d8789bda206b62c991e56ef0f6bc2e167008cabbd63b641458c203e8a5f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℤ := fun m =>\n    Finset.sum (Finset.range (m + 1)) (fun k =>\n      Ring.choose (-(m : ℤ)) k * Ring.choose (-(3 * (m : ℤ))) k)\n  ∀ (p n r : ℕ), Nat.Prime p → 5 ≤ p → 2 ≤ n → 1 ≤ r →\n    (p : ℤ) ^ (3 * r) ∣ (a (n * p ^ r) - a (n * p ^ (r - 1)))\n",
+    "state": "preparing",
+    "target_digest": "4b010cebda4f94ba36d6dc86e45a0e1aa85a00e79ca6a7e401b4a8aa50983e3c"
+  },
+  "target_id": "proposition"
+}
